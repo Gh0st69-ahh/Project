@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Grid Layout</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+}
+
+.container{
+    display:grid;
+    grid-template-areas: 
+    "header header"
+    "nav nav"
+    "aside main"
+    "footer footer";
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    height:100vh;
+    gap:10px;
+    padding:10px;
+}
+
+header{
+    grid-area:header;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+    text-align:center;
+    padding:20px;
+    border-radius:10px;
+}
+
+nav{
+    grid-area:nav;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+}
+
+nav ul li{
+    margin:15px 25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#2575fc;
+}
+
+aside{
+    grid-area:aside;
+    background:#1e1e2f;
+    color:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+aside ul{
+    list-style:none;
+}
+
+aside ul li{
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+main{
+    grid-area:main;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+main h4{
+    margin-top:15px;
+    color:#2575fc;
+}
+
+main p{
+    margin:8px 0;
+    line-height:1.6;
+}
+
+footer{
+    grid-area:footer;
+    background:#2575fc;
+    color:white;
+    text-align:center;
+    padding:15px;
+    border-radius:10px;
+}
+
+@media (max-width:768px){
+    .container{
+        grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "aside"
+        "footer";
+        grid-template-columns:1fr;
+    }
+
+    nav ul{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    nav ul li{
+        margin:10px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Modern Web Page</h1>
+    <p>Clean Responsive Grid Design</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<aside>
+    <ul>
+        <li>📢 Events</li>
+        <li>🔥 Updates</li>
+        <li>💡 Ads</li>
+        <li>🔗 Links</li>
+    </ul>
+</aside>
+
+<main>
+    <p>CSS Grid is a powerful layout system that allows developers to create modern and responsive designs easily.</p>
+
+    <h4>Key Concepts</h4>
+    <p><b>Grid Container:</b> Parent element using display grid.</p>
+    <p><b>Grid Item:</b> Direct children of container.</p>
+    <p><b>Grid Lines:</b> Structure lines dividing grid.</p>
+    <p><b>Grid Tracks:</b> Rows and columns.</p>
+    <p><b>Grid Cell:</b> Smallest unit of grid.</p>
+    <p><b>Grid Area:</b> Combined grid cells.</p>
+</main>
+
+<footer>
+    <p>© 2026 Modern Page | All Rights Reserved</p>
+</footer>
+
+</div>
+
+</body>
+</html>
